@@ -227,21 +227,6 @@ a {
   background: rgba(255, 255, 255, 0.16);
 }
 
-.btn-quick-exit {
-  background-color: #991b1b;
-  color: #ffffff;
-  border: none;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-quick-exit:hover {
-  background-color: #7f1d1d;
-}
-
 .site-header {
   position: sticky;
   top: 0;
