@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dumpen – Granskning, Opinion & Anhörigstöd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="safety-bar">
+    <div class="container safety-bar-inner">
+      <div class="safety-bar-left">
+        <span class="badge-live"></span>
+        <span>Ideell opinions- och granskningsplattform för barns skydd mot sexuella övergrepp</span>
+      </div>
+      <div class="safety-bar-actions">
+        <button class="btn-ghost-sm" id="themeToggleBtn" title="Växla mellan ljust och mörkt läge">
+          <span id="themeIcon">◐</span>
+          <span id="themeLabel">Mörkt läge</span>
+        </button>
+        <button class="btn-ghost-sm" id="toggleBlurBtn" title="Dölj eller visa känsliga sammanfattningar">
+          <span id="blurBtnLabel">Känslighetsfilter: PÅ</span>
+        </button>
+        <button class="btn-quick-exit" id="quickExitBtn" title="Stäng sidan direkt och öppna neutral sida (eller tryck ESC två gånger)">
+          Snabbstäng (ESC ×2)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="menu-trigger-btn" id="openSidebarBtn" aria-label="Öppna huvudmeny" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="17" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Meny</span>
+        </button>
+
+        <a href="#top" class="brand">
+          <div class="brand-mark">D</div>
+          <div class="brand-text">
+            <span class="brand-name">Dumpen</span>
+            <span class="brand-sub">Granskning • Lagändring • Stöd</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="quick-nav" aria-label="Snabbnavigering">
+        <a href="#senaste" class="nav-link" data-nav-filter="hall-of-shame">Hall of Shame</a>
+        <a href="#senaste" class="nav-link" data-nav-filter="rattsbevakning">Rättsbevakning</a>
+        <a href="#lagandring" class="nav-link">Namninsamling</a>
+        <a href="#anhorig" class="nav-link">Anhöriggrupp</a>
+        <a href="#foreningen" class="nav-link">Föreningen</a>
+      </nav>
+
+      <div class="header-cta">
+        <button class="icon-btn" id="headerSearchBtn" aria-label="Sök på webbplatsen" title="Sök">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="btn btn-outline" data-modal="tipModal">Tipsa oss!</button>
+        <button class="btn btn-primary" data-modal="petitionModal">Skriv på</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Fullständig sidomeny" aria-hidden="true">
+    <div class="side-drawer-header">
+      <div class="brand">
+        <div class="brand-mark">D</div>
+        <div class="brand-text">
+          <span class="brand-name">Dumpen</span>
+          <span class="brand-sub">Alla avdelningar</span>
+        </div>
+      </div>
+      <button class="modal-close" id="closeSidebarBtn" aria-label="Stäng meny">✕</button>
+    </div>
+
+    <div class="side-drawer-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="drawerSearchInput" placeholder="Sök i arkiv och sidor..." />
+    </div>
+
+    <div class="side-drawer-body">
+      <div class="drawer-group">
+        <div class="drawer-group-title">Start & Introduktion</div>
+        <a href="#top" class="side-link">Hem</a>
+        <a href="#om-oss" class="side-link">Välkommen till Dumpen!</a>
+        <a href="#handledning" class="side-link">Handledning</a>
+        <a href="#faq" class="side-link">Dumpen FAQ</a>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-group-title">Granskning & Opinion</div>
+        <a href="#senaste" class="side-link" data-nav-filter="hall-of-shame">Hall of Shame</a>
+        <a href="#senaste" class="side-link" data-nav-filter="rattsbevakning">Rättsbevakning</a>
+        <a href="#senaste" class="side-link" data-nav-filter="kronikor">Krönikor</a>
+        <a href="#senaste" class="side-link" data-nav-filter="overlevare">Verkligheten för överlevare</a>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-group-title">Föreningen & Engagemang</div>
+        <a href="#foreningen" class="side-link">Föreningen Dumpen</a>
+        <a href="#lagandring" class="side-link">Namninsamling</a>
+        <a href="#tryggare-barn" class="side-link">Tryggare Barn</a>
+        <a href="#sponsorer" class="side-link">Sponsorer</a>
+        <a href="#prylar" class="side-link">Handla Dumpenprylar</a>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-group-title">Stöd & Kontakt</div>
+        <a href="#anhorig" class="side-link">Dumpens Anhöriggrupp</a>
+        <button class="side-link side-link-btn" data-modal="tipModal">Tipsa oss!</button>
+      </div>
+    </div>
+
+    <div class="side-drawer-footer">
+      <button class="btn btn-primary full" data-modal="petitionModal">Skriv på namninsamlingen</button>
+      <button class="btn btn-outline full" data-modal="supportModal">Stötta Föreningen</button>
+    </div>
+  </aside>
+
+  <main id="top">
+
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Välkommen till Dumpen!</div>
+          <h1>Vi synliggör vuxna som söker barn i sexuellt syfte – och driver på för en skärpt lagstiftning.</h1>
+          <p class="hero-lead">
+            Idag krävs att ett verkligt barn utsatts för att gärningspersoner ska kunna lagföras vid kontaktförsök på nätet. Vi arbetar för att kriminalisera kontaktsökande i sexuellt syfte även mot fiktiva barnprofiler, samtidigt som vi finansierar traumavård och stödjer anhöriga.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-modal="petitionModal">
+              Skriv på namninsamlingen
+            </button>
+            <button class="btn btn-secondary btn-lg" data-modal="tipModal">
+              Tipsa oss!
+            </button>
+            <a href="#anhorig" class="btn btn-outline btn-lg">
+              Dumpens Anhöriggrupp
+            </a>
+          </div>
+          <div class="hero-trust-notes">
+            <span>✓ 100 % av medlemsavgifterna går till traumavård via Föreningen Dumpen</span>
+            <span>✓ Separat anhöriggrupp med tystnadslöfte</span>
+          </div>
+        </div>
+
+        <aside class="hero-campaign-card">
+          <div class="card-tag">Namninsamling</div>
+          <h2>Kriminalisera brottsförberedande kontakt med fiktiva barn</h2>
+          <p>
+            Varje underskrift stärker trycket på lagstiftaren att täppa till luckan i brottsbalken som gör att vuxna kan stämma träff med vad de tror är ett barn utan straffansvar.
+          </p>
+
+          <div class="petition-meter">
+            <div class="meter-header">
+              <strong id="signatureCount">148 920</strong>
+              <span>Mål: 200 000 underskrifter</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill" style="width: 74.5%;"></div>
+            </div>
+          </div>
+
+          <div class="campaign-stats-row">
+            <div>
+              <strong>Tryggare Barn</strong>
+              <span>Förebyggande utbildning</span>
+            </div>
+            <div>
+              <strong>Anhöriggrupp</strong>
+              <span>Kostnadsfri vägledning</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full" data-modal="petitionModal">Lägg till din underskrift</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="senaste" class="feed-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">Publiceringar & Texter</div>
+            <h2>Hall of Shame, Rättsbevakning & Krönikor</h2>
+          </div>
+
+          <div class="feed-controls">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" placeholder="Sök på ort, ärende eller rubrik..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="alla">Alla inlägg</button>
+          <button class="filter-tab" data-filter="hall-of-shame">Hall of Shame</button>
+          <button class="filter-tab" data-filter="rattsbevakning">Rättsbevakning</button>
+          <button class="filter-tab" data-filter="kronikor">Krönikor</button>
+          <button class="filter-tab" data-filter="overlevare">Verkligheten för överlevare</button>
+        </div>
+
+        <div class="content-notice" id="contentNotice">
+          <div class="notice-icon">!</div>
+          <div>
+            <strong>Skyddat läsläge är aktivt:</strong> Sammanfattningar av chattloggar och konfrontationer i <em>Hall of Shame</em> är dolda som standard. Klicka på <em>"Visa sammanfattning"</em> på enskilda kort eller stäng av känslighetsfiltret längst upp.
+          </div>
+        </div>
+
+        <div class="articles-grid" id="articlesGrid"></div>
+      </div>
+    </section>
+
+    <section id="lagandring" class="legislation-section">
+      <div class="container legislation-grid">
+        <div class="legislation-main">
+          <div class="eyebrow">Namninsamling & Rättspolitik</div>
+          <h2>Varför nuvarande lagstiftning inte räcker till</h2>
+          <p class="section-intro">
+            Enligt nuvarande svensk lagstiftning krävs att ett fysiskt barn under 15 år faktiskt har kontaktats för att brottet <em>kontakt för att träffa ett barn i sexuellt syfte</em> ska vara fullbordat. När vuxna stämmer träff med fiktiva barnprofiler går de fria – trots tydligt uppsåt.
+          </p>
+
+          <div class="comparison-box">
+            <div class="comp-col comp-current">
+              <span class="comp-label">Idag</span>
+              <h4>Kräver verkligt barn som brottsoffer</h4>
+              <p>Ett barn måste först utsättas för groomingen innan polis och åklagare kan ingripa med straffrättsliga åtgärder.</p>
+            </div>
+            <div class="comp-col comp-proposed">
+              <span class="comp-label">Vårt lagförslag</span>
+              <h4>Förebyggande ingripande vid uppsåt</h4>
+              <p>Att stämma träff i sexuellt syfte med någon man tror är ett barn kriminaliseras – innan ett verkligt barn skadas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="legislation-side">
+          <div class="info-panel">
+            <h3>Tre konkreta krav till riksdagen</h3>
+            <ol class="numbered-list">
+              <li>
+                <strong>Kriminalisera försök mot fiktiva profiler</strong>
+                <span>Uppsåtet att utsätta ett barn ska vara avgörande, likt lagstiftningen i flera andra länder.</span>
+              </li>
+              <li>
+                <strong>Utökade befogenheter för brottsbekämpande myndigheter</strong>
+                <span>Ge polisen rätt att arbeta proaktivt i digitala miljöer där barn vistas.</span>
+              </li>
+              <li>
+                <strong>Garanterad traumavård utan väntetid</strong>
+                <span>Barn som utsatts för nätrelaterade övergrepp ska få specialiserat stöd omgående.</span>
+              </li>
+            </ol>
+            <button class="btn btn-primary full" data-modal="petitionModal">Skriv på namninsamlingen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="foreningen" class="association-section">
+      <div class="container">
+        <div class="section-header-block">
+          <div class="eyebrow">Ideell verksamhet & Initiativ</div>
+          <h2>Föreningen Dumpen, Tryggare Barn & Stöd</h2>
+          <p>
+            Utöver det granskande arbetet driver vi Föreningen Dumpen, kunskapsinitiativet Tryggare Barn samt produkter och sponsorsamarbeten som finansierar verksamheten.
+          </p>
+        </div>
+
+        <div class="four-cards-grid">
+          <div class="info-card">
+            <span class="card-badge teal">Ideell förening</span>
+            <h3>Föreningen Dumpen</h3>
+            <p>
+              Föreningen tar in medlemsavgifter och gåvor som öronmärks för att bekosta legitimerad samtalsterapi och traumavård för barn och unga som utsatts för sexuella övergrepp.
+            </p>
+            <button class="btn btn-primary full" data-modal="supportModal">Bli medlem / Stötta</button>
+          </div>
+
+          <div class="info-card" id="tryggare-barn">
+            <span class="card-badge">Förebyggande kunskap</span>
+            <h3>Tryggare Barn</h3>
+            <p>
+              Utbildningsmaterial, föreläsningar och digital säkerhetsguide för föräldrar, skolor och idrottsföreningar om hur vuxna förövare agerar på nätet och hur barn kan skyddas.
+            </p>
+            <button class="btn btn-outline full" data-modal="tryggareModal">Läs om Tryggare Barn</button>
+          </div>
+
+          <div class="info-card" id="prylar">
+            <span class="card-badge">Stöd genom köp</span>
+            <h3>Handla Dumpenprylar</h3>
+            <p>
+              Kläder, muggar, dekaler och profilprodukter som sprider budskapet i vardagen. Överskottet från försäljningen går till föreningens och plattformens arbete.
+            </p>
+            <button class="btn btn-outline full" data-modal="shopModal">Visa sortiment</button>
+          </div>
+
+          <div class="info-card" id="sponsorer">
+            <span class="card-badge">Samarbeten</span>
+            <h3>Sponsorer</h3>
+            <p>
+              Företag och organisationer som vill ta ställning mot sexuella övergrepp på barn kan bli officiella sponsorer och bidra till långsiktig finansiering av traumavård.
+            </p>
+            <button class="btn btn-outline full" data-modal="sponsorModal">Bli sponsor / Se partners</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="anhorig" class="support-section">
+      <div class="container">
+        <div class="support-header">
+          <div class="eyebrow">Trygghet, Handledning & Stöd</div>
+          <h2>Dumpens Anhöriggrupp & Handledning</h2>
+          <p>
+            När en publicering sker drabbas ofta helt oskyldiga familjemedlemmar, partners och barn i personens närhet. Samtidigt behöver föräldrar och vuxna konkret handledning i hur man upptäcker och hanterar misstankar om grooming.
+          </p>
+        </div>
+
+        <div class="support-cards-grid">
+          <div class="support-card">
+            <div class="support-badge">För familj & närstående</div>
+            <h3>Dumpens Anhöriggrupp</h3>
+            <p>
+              Har en närstående konfronterats? Vår anhöriggrupp erbjuder medmänskligt samtalsstöd, praktisk vägledning i det akuta skedet och hjälp att hitta vidare till professionell vård.
+            </p>
+            <ul class="check-list">
+              <li>Arbetar under tystnadslöfte</li>
+              <li>Helt kostnadsfritt och fristående från publiceringarna</li>
+              <li>Stöd kring hur man pratar med barn i familjen</li>
+            </ul>
+            <button class="btn btn-secondary full" data-modal="relativeModal">Kontakta Anhöriggruppen</button>
+          </div>
+
+          <div class="support-card" id="handledning">
+            <div class="support-badge">Steg-för-steg för vuxna</div>
+            <h3>Handledning</h3>
+            <p>
+              Misstänker du att ett barn i din närhet har kontakt med en vuxen på nätet? Följ vår praktiska handledning för att säkra bevis och agera rätt:
+            </p>
+            <ul class="check-list">
+              <li>Skärmdumpa användarnamn, ID och chattloggar direkt</li>
+              <li>Skuldbelägg aldrig barnet – lyssna lugnt</li>
+              <li>Polisanmäl via 114 14 (eller 112 vid akut fara)</li>
+            </ul>
+            <button class="btn btn-outline full" data-modal="guideModal">Öppna fullständig handledning</button>
+          </div>
+
+          <div class="support-card">
+            <div class="support-badge">Akuta stödlinjer</div>
+            <h3>Hjälp dygnet runt</h3>
+            <p>
+              Behöver du eller ett barn omedelbar kontakt med polis eller stödorganisationer finns kostnadsfria nummer öppna dygnet runt:
+            </p>
+            <div class="helpline-box">
+              <strong>Viktiga telefonnummer:</strong>
+              <div>• Polisen vid pågående brott: <strong>112</strong> (tips: <strong>114 14</strong>)</div>
+              <div>• BRIS (för barn och unga): <strong>116 111</strong></div>
+              <div>• Stödlinjen för anhöriga / vuxna: <strong>020-22 22 22</strong></div>
+            </div>
+            <button class="btn btn-primary full" data-modal="tipModal">Tipsa Dumpen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="om-oss" class="about-section">
+      <div class="container about-grid">
+        <div>
+          <div class="eyebrow">Välkommen till Dumpen!</div>
+          <h2>Så arbetar vi – metod, etik och ansvar</h2>
+          <p>
+            Dumpen startades för att belysa ett samhällsproblem som länge skett i det dolda: hur vuxna systematiskt söker upp barn på sociala medier och chattforum i sexuellt syfte.
+          </p>
+          <p>
+            Allt material i Hall of Shame bygger på dokumentation där vuxna på eget initiativ inlett och drivit sexuella konversationer med fiktiva barnprofiler och därefter bestämt träff. Inför publicering görs alltid en genomgång för att skydda anhöriga och tredje part.
+          </p>
+        </div>
+
+        <div class="faq-box" id="faq">
+          <h3>Dumpen FAQ – Vanliga frågor</h3>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span>Använder ni någonsin riktiga barn i chattarna?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                <p>Nej, aldrig. Alla profiler sköts av vuxna medarbetare och fiktiva karaktärer. Inga riktiga barn involveras i kontaktsökandet eller konfrontationerna.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span>Vad händer med materialet efter en konfrontation?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                <p>Om det framkommer misstankar om brott mot riktiga barn eller innehav av övergreppsmaterial överlämnas underlaget omedelbart till polisen.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span>Hur skyddas anhöriga och barn i familjen?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                <p>Vi publicerar aldrig namn, bild eller uppgifter om partners, barn eller andra anhöriga. Dumpens Anhöriggrupp arbetar helt separat från redaktionen.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger">
+                <span>Hur används pengar från Föreningen Dumpen och prylar?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                <p>Medlemsavgifter i Föreningen Dumpen går oavkortat till samtalsstöd och traumavård för utsatta barn. Gåvor, sponsorer och försäljning finansierar drift och opinionsbildning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <div class="brand-text">
+            <span class="brand-name">Dumpen</span>
+            <span class="brand-sub">För barns rätt till en trygg barndom</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Oberoende gransknings- och opinionsplattform med fokus på att förebygga sexuella övergrepp mot barn och reformera svensk lagstiftning.
+        </p>
+      </div>
+
+      <div>
+        <h4>Granskning & Opinion</h4>
+        <ul class="footer-links">
+          <li><a href="#senaste" data-nav-filter="hall-of-shame">Hall of Shame</a></li>
+          <li><a href="#senaste" data-nav-filter="rattsbevakning">Rättsbevakning</a></li>
+          <li><a href="#senaste" data-nav-filter="kronikor">Krönikor</a></li>
+          <li><a href="#senaste" data-nav-filter="overlevare">Verkligheten för överlevare</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Förening & Stöd</h4>
+        <ul class="footer-links">
+          <li><a href="#foreningen">Föreningen Dumpen</a></li>
+          <li><a href="#lagandring">Namninsamling</a></li>
+          <li><a href="#anhorig">Dumpens Anhöriggrupp</a></li>
+          <li><a href="#tryggare-barn">Tryggare Barn</a></li>
+          <li><a href="#prylar">Handla Dumpenprylar</a></li>
+          <li><a href="#sponsorer">Sponsorer</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Information & Kontakt</h4>
+        <ul class="footer-links">
+          <li><a href="#om-oss">Välkommen till Dumpen!</a></li>
+          <li><a href="#handledning">Handledning</a></li>
+          <li><a href="#faq">Dumpen FAQ</a></li>
+          <li><a href="#" data-modal="tipModal">Tipsa oss!</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Dumpen – Samtliga rättigheter förbehållna</span>
+      <span>Vid akut fara ring alltid 112 • BRIS 116 111</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="articleModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="article-cat-pill" id="modalCategory">Hall of Shame</span>
+          <span class="modal-date" id="modalDate">2026-11-24</span>
+        </div>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <div class="modal-body article-reader">
+        <h2 id="modalTitle">Rubrik</h2>
+        <div class="reader-summary-box">
+          <strong>Redaktionell sammanfattning:</strong>
+          <p id="modalSummary"></p>
+        </div>
+        <div class="reader-body" id="modalBody"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="footer-note">Anhöriga kan kontakta Dumpens Anhöriggrupp kostnadsfritt.</span>
+        <button class="btn btn-secondary" data-close-modal>Stäng artikel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="petitionModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Skriv på namninsamlingen</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <form class="modal-body" id="petitionForm">
+        <p class="modal-intro">
+          Stöd kravet på att kriminalisera kontaktsökande i sexuellt syfte även mot fiktiva barnprofiler.
+        </p>
+        <div class="form-group">
+          <label for="petName">För- och efternamn</label>
+          <input type="text" id="petName" required placeholder="T.ex. Anna Andersson" />
+        </div>
+        <div class="form-group">
+          <label for="petCity">Ort</label>
+          <input type="text" id="petCity" required placeholder="T.ex. Norrköping" />
+        </div>
+        <div class="form-group">
+          <label for="petEmail">E-postadress (visas ej publikt)</label>
+          <input type="email" id="petEmail" required placeholder="namn@exempel.se" />
+        </div>
+        <button type="submit" class="btn btn-primary full">Registrera min underskrift</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="tipModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Tipsa oss!</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <form class="modal-body" id="tipForm">
+        <p class="modal-intro">
+          Har du information om misstänkt kontaktsökande mot barn, ett rättsfall vi bör bevaka eller ett tips till redaktionen? Vid pågående brott, ring alltid polisen på 112.
+        </p>
+        <div class="form-group">
+          <label for="tipCategory">Vad gäller tipset?</label>
+          <select id="tipCategory">
+            <option>Misstänkt grooming / kontaktsökande på nätet</option>
+            <option>Rättsbevakning / domstolsförhandling</option>
+            <option>Berättelse till Verkligheten för överlevare</option>
+            <option>Övrigt tips till redaktionen</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tipDetails">Beskrivning (ange plattform, användarnamn eller ort)</label>
+          <textarea id="tipDetails" rows="4" required placeholder="Skriv ditt tips här..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tipContact">Kontaktuppgift (valfritt – du kan tipsa helt anonymt)</label>
+          <input type="text" id="tipContact" placeholder="E-post eller telefonnummer om vi får återkomma" />
+        </div>
+        <button type="submit" class="btn btn-primary full">Skicka tips säkert</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="supportModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Föreningen Dumpen & Stöd</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Välj vilket ändamål du vill stödja. Föreningens vårdmedel hålls helt separerade från driften.</p>
+        <div class="support-options">
+          <div class="support-option-card">
+            <span class="opt-tag">Öronmärkt för vård</span>
+            <h4>Medlemskap i Föreningen Dumpen (100 kr/år)</h4>
+            <p>100 % av medlemsavgiften går direkt till samtalsstöd och traumavård för barn som utsatts för övergrepp.</p>
+            <div class="swish-box">Swish Föreningen: <strong>123 000 00 01</strong></div>
+          </div>
+          <div class="support-option-card">
+            <span class="opt-tag">Drift & Opinion</span>
+            <h4>Gåva till gransknings- och lagarbetet</h4>
+            <p>Finansierar teknisk infrastruktur, rättsbevakning, resor och opinionsbildning för skärpt lagstiftning.</p>
+            <div class="swish-box">Swish Drift & Opinion: <strong>123 000 00 02</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="relativeModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Kontakta Dumpens Anhöriggrupp</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <form class="modal-body" id="relativeForm">
+        <p class="modal-intro">
+          Anhöriggruppen arbetar under tystnadslöfte och helt skilt från redaktionen. Du kan vara anonym.
+        </p>
+        <div class="form-group">
+          <label for="relAlias">Namn eller alias</label>
+          <input type="text" id="relAlias" required placeholder="Valfritt namn" />
+        </div>
+        <div class="form-group">
+          <label for="relContact">Hur vill du bli kontaktad? (Telefon eller e-post)</label>
+          <input type="text" id="relContact" required placeholder="T.ex. 070-xxx xx xx eller krypterad e-post" />
+        </div>
+        <div class="form-group">
+          <label for="relMsg">Kort beskrivning (frivilligt)</label>
+          <textarea id="relMsg" rows="3" placeholder="Berätta kort vad du behöver stöd kring..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full">Skicka förfrågan till Anhöriggruppen</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="tryggareModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Tryggare Barn</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          <strong>Tryggare Barn</strong> är vårt förebyggande kunskapsinitiativ riktat till föräldrar, skolor, idrottsföreningar och andra vuxna i barns närhet.
+        </p>
+        <ul class="check-list">
+          <li><strong>Digitala plattformar:</strong> Genomgång av appar, spel och chattforum där kontaktförsök oftast sker.</li>
+          <li><strong>Varningssignaler:</strong> Tecken på att ett barn utsätts för manipulation, hot eller utpressning på nätet.</li>
+          <li><strong>Samtalsstöd för föräldrar:</strong> Hur man pratar med barn om gränser på nätet utan att skapa skuld eller rädsla.</li>
+        </ul>
+        <button class="btn btn-primary full" data-close-modal>Stäng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shopModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Handla Dumpenprylar</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          Stötta verksamheten och sprid budskapet med profilprodukter. Samtliga intäkter går oavkortat till arbetet för barns skydd.
+        </p>
+        <div class="support-options">
+          <div class="support-option-card">
+            <span class="opt-tag">Kläder</span>
+            <h4>T-shirt & Hoodie – "För barns rätt till en trygg barndom"</h4>
+            <p>Ekologisk bomull i svart eller mörkgrått med diskret brösttryck och ryggtryck. Storlekar XS–3XL.</p>
+          </div>
+          <div class="support-option-card">
+            <span class="opt-tag">Tillbehör</span>
+            <h4>Mugg, tygkasse & bildekaler</h4>
+            <p>Slitstarka dekaler och vardagsprodukter som hjälper till att lyfta frågan i vardagen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="sponsorModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Sponsorer & Företagspartners</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <form class="modal-body" id="sponsorForm">
+        <p class="modal-intro">
+          Vill ditt företag stödja Föreningen Dumpen och arbetet för en skärpt lagstiftning? Lämna era uppgifter så kontaktar vi er.
+        </p>
+        <div class="form-group">
+          <label for="spCompany">Företagsnamn</label>
+          <input type="text" id="spCompany" required />
+        </div>
+        <div class="form-group">
+          <label for="spContact">Kontaktperson & e-post / telefon</label>
+          <input type="text" id="spContact" required />
+        </div>
+        <button type="submit" class="btn btn-primary full">Skicka intresseanmälan</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="guideModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Handledning vid misstanke om övergrepp eller grooming</h3>
+        <button class="modal-close" data-close-modal aria-label="Stäng">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol class="numbered-list dark-text">
+          <li>
+            <strong>Behåll lugnet och avlasta barnet från skuld</strong>
+            <span>Barn som utsatts känner ofta stark skam eller rädsla för att bli av med telefonen. Betona att det alltid är den vuxnes fel.</span>
+          </li>
+          <li>
+            <strong>Dokumentera innan något raderas</strong>
+            <span>Ta skärmdumpar av konversationer, användarnamn, profil-ID, telefonnummer och betalningsuppgifter innan kontot blockeras.</span>
+          </li>
+          <li>
+            <strong>Polisanmäl skyndsamt</strong>
+            <span>Kontakta polisen på 114 14 (eller 112 vid akut fara) och överlämna skärmdumparna i originalformat.</span>
+          </li>
+          <li>
+            <strong>Sök professionellt samtalsstöd</strong>
+            <span>Kontakta BUP, skolhälsovården eller BRIS (116 111) för stöd till både barnet och er som vårdnadshavare.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
