@@ -371,22 +371,10 @@ document.getElementById("sponsorForm").addEventListener("submit", (e) => {
   showToast("Tack för er intresseanmälan! Vi återkommer inom kort.");
 });
 
-function triggerQuickExit() {
-  window.location.replace("https://www.smhi.se/");
-}
-
-document.getElementById("quickExitBtn").addEventListener("click", triggerQuickExit);
-
-let lastEscTime = 0;
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeAllModals();
     closeSidebar();
-    const now = Date.now();
-    if (now - lastEscTime < 600) {
-      triggerQuickExit();
-    }
-    lastEscTime = now;
   }
 });
 
